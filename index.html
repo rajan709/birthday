@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Invitation 🎂</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Trebuchet MS', sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ffb199, #fad0c4);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.invitation {
+  background: rgba(255,255,255,0.17);
+  border: 2px solid rgba(255,255,255,0.6);
+  backdrop-filter: blur(15px);
+  padding: 40px 25px;
+  border-radius: 30px;
+  max-width: 650px;
+  width: 100%;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+  animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+  font-size: clamp(35px, 8vw, 55px);
+  margin: 20px 0;
+  text-shadow: 3px 3px 8px #d63384;
+}
+
+h2 {
+  font-size: 30px;
+  margin: 15px;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.cake {
+  font-size: 90px;
+  margin: 20px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.details {
+  background: rgba(255,255,255,.2);
+  padding: 20px;
+  border-radius: 20px;
+  margin: 25px 0;
+}
+
+button {
+  border: none;
+  padding: 14px 28px;
+  border-radius: 30px;
+  font-size: 17px;
+  cursor: pointer;
+  margin: 10px;
+  background: white;
+  color: #ff4f81;
+  font-weight: bold;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+  background: #ffe3ed;
+}
+
+.balloon {
+  position: fixed;
+  bottom: -120px;
+  font-size: 45px;
+  animation: floatUp 9s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-120vh) rotate(25deg);
+  }
+}
+
+#countdown {
+  font-size: 22px;
+  font-weight: bold;
+  margin: 20px;
+}
+
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+footer {
+  margin-top: 25px;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+<div class="invitation">
+
+<p>🎉 YOU ARE INVITED 🎉</p>
+
+<h1>Birthday Party!</h1>
+
+<div class="cake">🎂</div>
+
+<h2>Happy Birthday!</h2>
+
+<h1 id="name">Mahek</h1>
+
+<p>
+Let's celebrate another year of happiness,
+love, laughter and unforgettable memories!
+</p>
+
+<div class="details">
+<p>📅 Date: <span id="date">25 December 2026</span></p>
+<p>⏰ Time: <span id="time">6:00 PM</span></p>
+<p>📍 Venue: <span id="venue">Your Party Venue</span></p>
+</div>
+
+<h2>🎊 Countdown 🎊</h2>
+<div id="countdown">Loading...</div>
+
+<p>Come and make my day extra special!</p>
+
+<button onclick="celebrate()">🎉 Celebrate Now</button>
+
+<button onclick="rsvp()">💌 RSVP</button>
+
+<footer>
+With Love ❤️ | Waiting to Celebrate With You!
+</footer>
+
+</div>
+</div>
+
+<script>
+
+// EDIT YOUR BIRTHDAY DETAILS HERE
+const birthdayName = "MAHEK SAROJ";
+const birthdayDate = "2026-12-16T18:00:00";
+const birthdayTime = "8:00 PM";
+const birthdayVenue = "408 Bhalchandra mama apratment,mumbra devi Colony, Diva East";
+
+// Display details
+document.getElementById("name").innerText = birthdayName;
+document.getElementById("date").innerText =
+  new Date(birthdayDate).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+document.getElementById("time").innerText = birthdayTime;
+document.getElementById("venue").innerText = birthdayVenue;
+
+// Countdown
+function updateCountdown() {
+  const target = new Date(birthdayDate).getTime();
+  const now = new Date().getTime();
+  const distance = target - now;
+
+  if (distance < 0) {
+    document.getElementById("countdown").innerText =
+      "🎉 The Party Has Started! 🎉";
+    return;
+  }
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((distance / (1000 * 60)) % 60);
+  const seconds = Math.floor((distance / 1000) % 60);
+
+  document.getElementById("countdown").innerText =
+    `${days} Days ${hours} Hrs ${minutes} Min ${seconds} Sec`;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// Floating balloons
+const balloons = ["🎈","🎈","🎈","🎊","🎉"];
+
+function createBalloon() {
+  const balloon = document.createElement("div");
+  balloon.className = "balloon";
+  balloon.innerText =
+    balloons[Math.floor(Math.random() * balloons.length)];
+
+  balloon.style.left = Math.random() * 100 + "vw";
+  balloon.style.animationDuration =
+    (5 + Math.random() * 6) + "s";
+
+  document.body.appendChild(balloon);
+
+  setTimeout(() => balloon.remove(), 11000);
+}
+
+setInterval(createBalloon, 600);
+
+// Confetti animation
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function celebrate() {
+  particles = [];
+
+  for (let i = 0; i < 180; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: -Math.random() * canvas.height,
+      size: Math.random() * 8 + 3,
+      speed: Math.random() * 5 + 2,
+      color: `hsl(${Math.random() * 360},100%,60%)`
+    });
+  }
+}
+
+function animateConfetti() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach((p, i) => {
+    ctx.fillStyle = p.color;
+    ctx.fillRect(p.x, p.y, p.size, p.size);
+    p.y += p.speed;
+    p.x += Math.sin(p.y / 20);
+
+    if (p.y > canvas.height) {
+      particles.splice(i, 1);
+    }
+  });
+
+  requestAnimationFrame(animateConfetti);
+}
+
+animateConfetti();
+
+// RSVP
+function rsvp() {
+  const message =
+    `Hello! I would love to attend ${birthdayName}'s birthday party! 🎂`;
+
+  const phone = "919876543210"; // Replace with your WhatsApp number
+
+  window.open(
+    `https://wa.me/${phone}?text=${encodeURIComponent(message)}`,
+    "_blank"
+  );
+}
+
+</script>
+
+</body>
+</html>
